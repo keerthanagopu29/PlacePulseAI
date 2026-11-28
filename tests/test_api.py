@@ -32,3 +32,20 @@ def test_api_documentation():
     response = client.get("/docs")
 
     assert response.status_code == 200
+def trigger_test_error():
+    raise RuntimeError("This is a controlled test exception")
+
+
+app.add_api_route("/test-error", trigger_test_error, methods=["GET"])
+
+
+def test_global_exception_handler():
+    test_client = TestClient(app, raise_server_exceptions=False)
+
+    response = test_client.get("/test-error")
+
+    assert response.status_code == 500
+    assert response.json() == {
+        "error": "Internal Server Error",
+        "message": "An unexpected error occurred. Please try again later.",
+    }
