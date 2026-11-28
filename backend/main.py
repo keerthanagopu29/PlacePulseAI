@@ -1,25 +1,13 @@
-
 from fastapi import FastAPI
 
+from app.api.router import api_router
+from app.core.config import settings
+
 app = FastAPI(
-    title="PlacePulse AI",
+    title=settings.APP_NAME,
     description="An AI-powered location intelligence platform.",
-    version="0.1.0",
+    version=settings.APP_VERSION,
+    debug=settings.DEBUG,
 )
 
-
-@app.get("/")
-def root():
-    return {
-        "project": "PlacePulse AI",
-        "message": "Welcome to PlacePulse AI!",
-        "status": "running",
-    }
-
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "application": "PlacePulse AI",
-    }
+app.include_router(api_router)
