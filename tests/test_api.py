@@ -49,3 +49,13 @@ def test_global_exception_handler():
         "error": "Internal Server Error",
         "message": "An unexpected error occurred. Please try again later.",
     }
+def test_api_version():
+    response = client.get("/api/v1/")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "application": "PlacePulse AI",
+        "api_version": "v1",
+        "status": "active",
+        "message": "Welcome to the PlacePulse AI version 1 API!",
+    }
