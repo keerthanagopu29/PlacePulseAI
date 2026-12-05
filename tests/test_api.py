@@ -8,6 +8,7 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
 from main import app  # noqa: E402
+from app.core.config import Settings
 
 client = TestClient(app)
 
@@ -71,3 +72,33 @@ def test_health_check_details():
     assert data["version"] == "0.1.0"
     assert "timestamp" in data
     assert data["checks"]["application"] == "operational"
+def test_development_environment_settings():
+    settings = Settings(
+        _env_file=None,
+        ENVIRONMENT="development",
+    )
+
+    assert settings.ENVIRONMENT == "development"
+    assert settings.is_production is False
+    assert settings.debug_mode is True
+
+
+def test_production_environment_settings():
+    settings = Settings(
+        _env_file=None,
+        ENVIRONMENT="production",
+    )
+
+    assert settings.ENVIRONMENT == "production"
+    assert settings.is_production is True
+    assert settings.debug_mode is False
+
+
+def test_debug_override():
+    settings = Settings(
+        _env_file=None,
+        ENVIRONMENT="development",
+        DEBUG=False,
+    )
+
+    assert settings.debug_mode is False

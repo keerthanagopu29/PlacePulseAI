@@ -24,7 +24,7 @@ app = FastAPI(
     title=settings.APP_NAME,
     description="An AI-powered location intelligence platform.",
     version=settings.APP_VERSION,
-    debug=settings.DEBUG,
+    debug=False,
     lifespan=lifespan,
 )
 
