@@ -59,3 +59,15 @@ def test_api_version():
         "status": "active",
         "message": "Welcome to the PlacePulse AI version 1 API!",
     }
+def test_health_check_details():
+    response = client.get("/health")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["status"] == "healthy"
+    assert data["application"] == "PlacePulse AI"
+    assert data["version"] == "0.1.0"
+    assert "timestamp" in data
+    assert data["checks"]["application"] == "operational"
